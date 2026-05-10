@@ -18,7 +18,10 @@ def fake_fetcher(url, params):
             return {
                 "mocked": True,
                 "data": [
-                    {"name": "Asteroide Bionda", "dangerous": False}
+                    {
+                        "name": "Asteroide Bionda", 
+                        "dangerous": False
+                    }
                 ]
             }
 
