@@ -3,7 +3,7 @@
 from fastapi import APIRouter, Depends
 import requests
 from src.services.apod_services import get_apod
-from src.core.config import NASA_API_KEY, BASE_URL
+from src.core.config import NASA_API_KEY, NASA_APIS
 
 adop_router = APIRouter(prefix="/apod", tags=["APOD"])
 
@@ -17,5 +17,5 @@ def fetch_apod(date: str, fetcher = Depends(get_fetcher)):
         "api_key": NASA_API_KEY
     }
 
-    image_of_day = get_apod(fetcher, BASE_URL, params)
+    image_of_day = get_apod(fetcher, NASA_APIS["apod"], params)
     return image_of_day
